@@ -1,7 +1,7 @@
 public import Angle
 public import Magnitude
 
-public struct Arc<Point, Radius: Magnitude::Scalar, Angular: BinaryFloatingPoint> {
+public struct Arc<Point, Radius: Magnitude.Scalar, Angular: BinaryFloatingPoint> {
     public var center: Point
     public var radius: Magnitude<Radius>
     public var interval: Angle.Sweep<Angular>

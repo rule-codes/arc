@@ -8,8 +8,8 @@ extension `Arc Tests` {
     @Suite struct `Circular arc constituents` {
         @Test func `Reversal retains center radius and signed interval`() throws {
             let interval = try Angle.Sweep<Double>(
-                start: Radian(_unchecked: 1),
-                amount: Radian(_unchecked: -2)
+                start: Angle.Radian.Value(_unchecked: 1),
+                amount: Angle.Radian.Value(_unchecked: -2)
             )
             let arc = Arc(center: "origin", radius: try Magnitude(validating: 3), interval: interval)
             let reversed = try arc.reversed()
