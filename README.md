@@ -1,6 +1,6 @@
 # arc
 
-Use this package when you need to store or pass around a circular arc as plain data: a center, a non-negative radius, and a signed angular interval. Start from `Arc<Point, Radius, Angular>`. It does no geometry. It does not interpret `Point` or compute endpoints, length, bounds or containment. For those, use the arc in swift-geometry. For an arc of an ellipse, use the arc in swift-ellipse.
+Use this package when you need to store or pass around a circular arc as plain data: a center, a non-negative radius, and a signed angular interval. Start from `Arc<Point, Radius, Angular>`. It does no geometry. It does not interpret `Point` or compute endpoints, length, bounds or containment. For those, use the arc in geometry. For an arc of an ellipse, use the arc in ellipse.
 
 ## Laws
 
