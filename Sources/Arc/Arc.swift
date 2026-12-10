@@ -1,7 +1,7 @@
 public import Angle
 public import Magnitude
 
-public struct Arc<Point, Radius: Magnitude.Scalar, Angular: BinaryFloatingPoint> {
+@frozen public struct Arc<Point, Radius: Magnitude.Scalar, Angular: BinaryFloatingPoint> {
     public var center: Point
     public var radius: Magnitude<Radius>
     public var interval: Angle.Sweep<Angular>
@@ -16,6 +16,14 @@ public struct Arc<Point, Radius: Magnitude.Scalar, Angular: BinaryFloatingPoint>
 extension Arc {
     public func reversed() throws(Angle.Sweep<Angular>.Error) -> Self {
         Self(center: center, radius: radius, interval: try interval.reversed())
+    }
+}
+
+extension Arc {
+    public func map<Result, Failure: Swift::Error>(
+        _ transform: (Point) throws(Failure) -> Result
+    ) throws(Failure) -> Arc<Result, Radius, Angular> {
+        Arc<Result, Radius, Angular>(center: try transform(center), radius: radius, interval: interval)
     }
 }
 
