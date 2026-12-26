@@ -1,7 +1,6 @@
 public import Arc
 
 extension Arc {
-    @frozen
     public enum Laws {}
 }
 
